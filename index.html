@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luck Flash Cards</title>
+
+<style>
+  /* Peach Gradient Background */
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #FFDAB9, #FFE5B4);
+    font-family: Arial, sans-serif;
+  }
+
+  /* Card Style */
+  .card {
+    width: 300px;
+    height: 180px;
+    border-radius: 15px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s, background 0.5s;
+    text-align: center;
+    color: white;
+  }
+
+  /* Bottom effect text */
+  .effect {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 14px;
+    font-weight: normal;
+    opacity: 0.85;
+  }
+
+  /* Lucky card */
+  .lucky {
+    background: linear-gradient(135deg, #FFA500, #FFD580);
+    color: #222;
+  }
+
+  .lucky .effect {
+    color: #5a2e00;
+  }
+
+  /* Bad luck card */
+  .bad-luck {
+    background: linear-gradient(135deg, #555555, #222222);
+    color: #ffffff;
+  }
+
+  .bad-luck .effect {
+    color: #cccccc;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="luckCard">
+  Click Me!
+  <div class="effect"></div>
+</div>
+
+<script>
+  const card = document.getElementById('luckCard');
+  const effectText = card.querySelector('.effect');
+
+  // Customize lucky cards
+  const luckyCards = [
+    { title: "Mother follows healthy lifestyle", effect: "Move to the next stage" },
+    { title: "Perfect timing of ovulation", effect: "Move to the leading player's tile" },
+    { title: "Healthy & Motile Sperm", effect: "Ignore all punishments at one stage" },
+    { title: "Clear Fallopian Tube", effect: "You are immune to all consequences until next stage" },
+    { title: "Succesfull Implantation", effect: "Roll the dice,If you get 6 you win." },
+    { title: "Balanced Hormone", effect: "Everyone roll a dice,add all and move forward" },
+    { title: "Rapid fetal Growth", effect: "Move forward 7 steps" },
+    { title: "Effective uterine contraction", effect: "can rearrange player turns for all subsequent rounds" },
+    { title: "Correct fetal position", effect: "All dice rolls after this +2" },
+    { title: "Normal Hormonal Trigger", effect: "Move forward 6 steps" },
+  ];
+  
+
+  // Customize bad luck cards
+  const badLuckCards = [
+    { title: "Mother experiences severe stress,hormone level fluctuate", effect: "Back half of your progress" },
+    { title: "Poor nutrition during pregnancy", effect: "Roll the dice,If get less than 3 You are eliminated" },
+    { title: "Low sperm count", effect: "Lose your next reward card" },
+    { title: "The mother drank a lot of alcohol causing a miscarriage", effect: "Go to the starting point" },
+    { title: "Ovulation missed", effect: "If you're lead,move back 10 steps" },
+    { title: "Blocked Fallopian Tube", effect: "Everyone move forward 4 steps,You do the opposite" },
+    { title: "Hormonal Imbalance", effect: "Repeat your last punishment" },
+    { title: "Placental Insuffciency", effect: "Down one stage" },
+    { title: "Preterm complications", effect: "Swap place with the player in last place" },
+    { title: "Maternal stress", effect: "Get the punishment of players after you" },
+    { title: "Prolonged Labour", effect: "Swap place with the player behind you" },
+    { title: "Weak Uterine", effect: "The leading player gets an extra turn" },
+  ];
+
+  const allCards = [
+    ...luckyCards.map(c => ({ ...c, className: "lucky" })),
+    ...badLuckCards.map(c => ({ ...c, className: "bad-luck" }))
+  ];
+
+  card.addEventListener('click', () => {
+    const randomIndex = Math.floor(Math.random() * allCards.length);
+    const chosen = allCards[randomIndex];
+
+    card.className = "card " + chosen.className;
+    card.firstChild.textContent = chosen.title;
+    effectText.textContent = chosen.effect;
+
+    // Animation
+    card.style.transform = "scale(1.05)";
+    setTimeout(() => card.style.transform = "scale(1)", 200);
+  });
+</script>
+
+</body>
+</html>ck: "Uterus and oviduct",
+    reward: "Correct: Move forwards 1 step immediately",
+    punishment: "Wrong: Move back 1 step immediately"
+  },
+  {
+    front: "Why is capacitation needed?",
+    back: "Sperm cannot fertilise ovum before capacitation",
+    reward: "Correct: Rolls the dice again",
+    punishment: "Wrong: Return to the current stage checkpoint"
+  },
+  {
+    front: "State ONE change during capacitation",
+    back: " Sperm movement becomes more active / membrane more sensitive.",
+    reward: "Correct: Jump forward to the nearest checkpoint",
+    punishment: "Wrong: Swap place with the player behind you"
+  },
+  {
+    front: "Capacitation must happen before what process?",
+    back: "Acrosomal reaction",
+    reward: "Correct: Swap places with a player ahead of you",
+    punishment: "Wrong: Move back to the neares checkpoint"
+  },
+  {
+    front: "What happens if capacitation does not occur",
+    back: "Fertilisation cannot happen",
+    reward: "Correct: GO to the last tile of the current stage",
+    punishment: "Wrong: skip one round"
+  },
+  {
+    front: "What is acrosomal reaction",
+    back: "Release of enzyme from acrosome",
+    reward: "Correct: Move 2 steps forward",
+    punishment: "Wrong: Move 2 steps back"
+  },
+  {
+    front: "Where does acrosomal reaction occur?",
+    back: "At zona pellucida",
+    reward: "Correct: Extra turn",
+    punishment: "Wrong: Skip next turn"
+  },
+  {
+    front: "Which sperm structure is involved in acrosomal?",
+    back: "Acrosome",
+    reward: "Correct: Skip the next consequence tile",
+    punishment: "Wrong: The next player get bonus turn"
+  },
+  {
+    front: "If acrosomal reaction fails, what happens",
+    back: "Sperm cannot enter ovum",
+    reward: "Correct: Can steal 1 reward from any player",
+    punishment: "Wrong: Choose a player,both of you move back 2 steps"
+  },
+  {
+    front: "Function of capacitation",
+    back: "Prepares sperm for fertilisation",
+    reward: "Correct: Cancel the next consequences card you draw",
+    punishment: "Wrong: You cant move until you roll a 4 or higher next turn"
+  },
+  {
+    front: "Function of acrosomal reaction",
+    back: "Helps sperm penetrate ovum",
+    reward: "Correct: Roll the dice 3 times and choose the best result",
+    punishment: "Wrong: roll the dice and move backwards based on the number"
+  },
+  {
+    front: "Which ovum layer is digested?",
+    back: "zona pellucida",
+    reward: "Correct: Copy the exact move of any player from their last turn",
+    punishment: "Wrong: The player on your right decides how far you move backward"
+  },
+  {
+    front: "What is the specific name of the third stage leading to fertilization?",
+    back: "Fusion of sperm head membrane and oocyte",
+    reward: "Correct: Move until you past one player",
+    punishment: "Wrong: Repeat your last punishment"
+  },
+  {
+    front: "Which two membranes specifically fuse during the third stage of fertilization?",
+    back: "sperm’s head membrane and the secondary oocyte’s plasma membrane",
+    reward: "Correct: Roll the dice twice and add both number",
+    punishment: "Wrong: Roll twice and take the lower number(Move back)"
+  },
+  {
+    front: "What internal process is triggered immediately by the fusion of the sperm head and the oocyte?",
+    back: "cortical reaction",
+    reward: "Correct: Everyone else moves back 5 steps except you",
+    punishment: "Wrong: You may not use reward next turn"
+  },
+  {
+    front: "What must happen to the secondary oocyte's genetic material after the sperm enters?",
+    back: "The oocyte is stimulated to complete meiosis II",
+    reward: "Correct: Swap the position with another player",
+    punishment: "Wrong: Another player get your reward"
+  },
+  {
+    front: "Before fusion, at what stage of division is the secondary oocyte arrested?",
+    back: "It is arrested at metaphase of meiosis II",
+    reward: "Correct: Move forward 3 steps ",
+    punishment: "Wrong: Move back 3 steps"
+  },
+  {
+    front: "What specific female cell is formed only after the sperm penetrates the secondary oocyte and meiosis II is completed?",
+    back: "ovum",
+    reward: "Correct: Suffle all player pieces randomly",
+    punishment: "Wrong: Everyone moves forward 2 while you dont"
+  },
+  {
+    front: "What is the resulting cell called once the male and female pronuclei have fused?",
+    back: "A diploid zygote (2n)",
+    reward: "Correct: Cancel the next consequences card",
+    punishment: "Wrong: You may not move more than 4 steps next turn"
+  },
+  {
+    front: "True or False: The fusion stage occurs before the acrosomal reaction",
+    back: "False,Fusion occurs after the acrosomal reaction has digested the zona pellucida",
+    reward: "Correct: If you're in last place,move 6 steps forward",
+    punishment: "Wrong: you are frozen for one round"
+  },
+  {
+    front: "What term describes the creation of offspring through the fusion of these haploid gametes?",
+    back: "Sexual reproduction",
+    reward: "Correct: Move forward 3 steps",
+    punishment: "Wrong: Move back 3 steps"
+  },
+  {
+    front: "Where does the fusion of gametes typically occur in the human female reproductive system?",
+    back: "In the Fallopian tube (oviduct)",
+    reward: "Correct: Choose a player,they get this consequences",
+    punishment: "Wrong: switch places with the player behind you"
+  },
+  {
+    front: "What is the ploidy level of the gametes before fusion, and what is the ploidy of the zygote after fusion",
+    back: "Gametes are haploid (n) the zygote is diploid (2n)",
+    reward: "Correct: Move forward 2 steps",
+    punishment: "Wrong: Move back 2 steps"
+  },
+];
+
+let lastIndex = -1;
+let showingQuestion = false;
+
+function openSegment() {
+  document.getElementById("segmentView").style.display = "none";
+  document.getElementById("flashcardView").style.display = "flex";
+  resetCard();
+}
+
+function resetCard() {
+  document.getElementById("frontText").innerText = "Tap to show question";
+  document.getElementById("backText").innerText = "";
+  document.getElementById("rewardText").innerText = "";
+  document.getElementById("punishmentText").innerText = "";
+  document.getElementById("flipInner").classList.remove("flipped");
+  showingQuestion = false;
+}
+
+function handleTap() {
+  const flip = document.getElementById("flipInner");
+  const rewardDiv = document.getElementById("rewardText");
+  const punishDiv = document.getElementById("punishmentText");
+
+  if (showingQuestion) {
+    flip.classList.add("flipped");
+    showingQuestion = false;
+
+    // Show the card's specific reward and punishment
+    rewardDiv.innerText = cards[lastIndex].reward;
+    punishDiv.innerText = cards[lastIndex].punishment;
+
+    return;
+  }
+
+  // Pick a new random question
+  let index;
+  do {
+    index = Math.floor(Math.random() * cards.length);
+  } while (index === lastIndex && cards.length > 1);
+
+  lastIndex = index;
+  document.getElementById("frontText").innerText = cards[index].front;
+  document.getElementById("backText").innerText = cards[index].back;
+  rewardDiv.innerText = "";
+  punishDiv.innerText = "";
+  flip.classList.remove("flipped");
+  showingQuestion = true;
+}
+
+function goBack() {
+  document.getElementById("flashcardView").style.display = "none";
+  document.getElementById("segmentView").style.display = "flex";
+}
+</script>
+
+</body>
+</html>
